@@ -44,7 +44,7 @@ News-Paper/
 
 1. **個人向けニュースレターとの完全分離**
    - 個人用の `めっし新聞アーカイブ` Google Drive フォルダおよびプロンプトは**一切流用しません**。
-   - 公開版専用の Google Drive フォルダから構造化JSONを取得し、個人・地域情報（転職、転居、ローカルセール等）は含めません。
+   - 公開版専用の Google Drive フォルダ **`日刊ダイジェスト_公開版`** から構造化 JSON（ファイル名規則: `YYYY-MM-DD-morning.json` / `YYYY-MM-DD-evening.json`）を取得し、個人・地域情報（転職、転居、ローカルセール等）は含めません。
 2. **著作権・法的コンプライアンス**
    - 記事本文の転載やニュース画像の直リンク・コピーは**禁止**です。
    - 各記事には **AI生成の独自見出し・簡潔な独自要約（2〜3文）・出典メディア名・出典公式URL（`source_url`）** のみを掲載します。
@@ -73,23 +73,23 @@ npx firebase-tools emulators:start --only hosting
 
 ---
 
-## Firebase Hosting 初回セットアップ（Spark 無料プラン）
+## Firebase Hosting 構成・デプロイ（Spark 無料プラン）
 
-1. Firebase CLI をインストール（未導入の場合）
-   ```bash
-   npm install -g firebase-tools
-   ```
-2. ログインして対象プロジェクト（Spark プラン）を紐付け
-   ```bash
-   firebase login
-   firebase use --add
-   ```
-   ※ `.firebaserc` の `"YOUR_FIREBASE_PROJECT_ID"` を実際の Firebase Project ID に更新してください。
-3. 初回デプロイを実行
-   ```bash
-   firebase deploy --only hosting
-   ```
-4. 発行された `https://<PROJECT_ID>.web.app` をデスクトップ・モバイル双方で開き、コンソールエラーがないことを確認します。
+- **Firebase Project ID**: `nikkan-digest-news`（`.firebaserc` に設定済み）
+- **本番公開 URL**: https://nikkan-digest-news.web.app
+
+ローカルから手動デプロイする場合：
+
+```bash
+# 1. Firebase CLI ログイン（初回のみ）
+npx -y firebase-tools@latest login
+
+# 2. 事前検証 & デプロイ
+npm test && npm run validate
+npx -y firebase-tools@latest deploy --only hosting
+```
+
+※ Windows PowerShell で実行ポリシーにより `npx.ps1` がブロックされる場合は `npx.cmd -y firebase-tools@latest ...` を使用してください。
 
 ---
 
@@ -97,7 +97,7 @@ npx firebase-tools emulators:start --only hosting
 
 ### 1. 入力 JSON フォーマット
 
-公開用 Google Drive フォルダから取得する1号分の JSON は以下のスキーマに準拠します。
+公開版専用 Google Drive フォルダ（**`日刊ダイジェスト_公開版`**）に格納する 1 号分の JSON（推奨ファイル名: `YYYY-MM-DD-morning.json` / `YYYY-MM-DD-evening.json`）は以下のスキーマに準拠します。
 
 ```json
 {
@@ -157,7 +157,7 @@ npx firebase-tools emulators:start --only hosting
 node scripts/update_issue.mjs /path/to/new-issue.json --dry-run
 
 # 本番更新 + Firebase Hosting デプロイ（1コマンド）
-node scripts/update_issue.mjs /path/to/new-issue.json && firebase deploy --only hosting
+node scripts/update_issue.mjs /path/to/new-issue.json && npm run validate && npx -y firebase-tools@latest deploy --only hosting
 ```
 
 `scripts/update_issue.mjs` は以下を自動実行します：
@@ -190,7 +190,9 @@ npm run validate
 - `.github/workflows/ci.yml`: `main` への push / PR ごとに `npm test` と `npm run validate` を自動実行します。
 - `.github/workflows/deploy-hosting.yml`: `public/` または `firebase.json` が `main` に push された際、自動で Firebase Hosting へデプロイします。
 
-自動デプロイを有効にするには、GitHub リポジトリの **Settings → Secrets and variables → Actions** に以下を登録してください（未登録時は安全にスキップされます）：
-1. **Secrets** に `FIREBASE_SERVICE_ACCOUNT`（Firebase Hosting デプロイ権限を持つサービスアカウントJSON）を登録
-2. **Variables** に `FIREBASE_PROJECT_ID`（対象 Firebase プロジェクトID）を登録
+自動デプロイを有効にするには、GCP IAM で最小権限（`roles/firebasehosting.admin` / Firebase Hosting 管理者）のサービスアカウント JSON を発行し、GitHub リポジトリの **Settings → Secrets and variables → Actions** に以下を登録してください（未登録時は安全にスキップされます）：
+1. **Secrets** に `FIREBASE_SERVICE_ACCOUNT`（発行したサービスアカウント JSON の全文）を登録
+2. **Variables** に `FIREBASE_PROJECT_ID`（`nikkan-digest-news`）を登録
+
+※ ダウンロードしたサービスアカウント JSON はリポジトリへ絶対にコミットせず、登録後にローカルからも削除してください。
 

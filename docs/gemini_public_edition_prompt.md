@@ -4,7 +4,7 @@
 
 > **重要（個人版との完全分離）**
 > - 個人向けニュースレターの Google Drive フォルダ（`めっし新聞アーカイブ`）や個人向けプロンプトは**一切流用しないでください**。
-> - 出力JSONは **公開版専用の Google Drive フォルダ** に保存し、個人情報・地域密着情報（転職、転居、ローカルセール、個人予定等）を含めないでください。
+> - 出力 JSON は公開版専用の Google Drive フォルダ **`日刊ダイジェスト_公開版`** に `YYYY-MM-DD-morning.json` / `YYYY-MM-DD-evening.json` 形式で保存し、個人情報・地域密着情報（転職、転居、ローカルセール、個人予定等）を含めないでください。
 
 ---
 
@@ -83,5 +83,5 @@ node scripts/update_issue.mjs /path/to/2026-12-10-evening.json --dry-run
 node scripts/update_issue.mjs /path/to/2026-12-10-evening.json && npm run validate
 
 # 3. デプロイ（ローカル Firebase CLI または GitHub push で自動デプロイ）
-firebase deploy --only hosting
+npx -y firebase-tools@latest deploy --only hosting
 ```

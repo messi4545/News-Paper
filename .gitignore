@@ -3,3 +3,5 @@ firebase-debug.log
 firebase-debug.*.log
 node_modules/
 .DS_Store
+*firebase-adminsdk*.json
+*service-account*.json
