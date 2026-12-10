@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-12-10T04:12:18.938Z",
+  "max_items": 30,
+  "total_issues": 2,
+  "issues": [
+    {
+      "issue_id": "2026-12-10-morning",
+      "date": "2026-12-10",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-10T07:00:00+09:00",
+      "editor_note": "今朝の主要トピックを3分で把握できるダイジェストです。日銀の政策運営見通しや国内外の半導体投資、生成AIエージェントの実務導入動向を厳選してお届けします。（Beta v0.1 サンプル号）",
+      "top_headline": "国内賃上げ動向と物価見通し、来週の金融政策会合に向け市場の関心高まる",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-10-morning.json"
+    },
+    {
+      "issue_id": "2026-12-09-evening",
+      "date": "2026-12-09",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-09T18:00:00+09:00",
+      "editor_note": "本日の終業前に押さえておきたい国内外の経済動向とテック業界の主要トピックをまとめました。（Beta v0.1 サンプル号）",
+      "top_headline": "東京株式市場は半導体関連が主導し反発、海外投資家の買い戻しが支え",
+      "article_count": 5,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 3
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 2
+        }
+      ],
+      "path": "data/issues/2026-12-09-evening.json"
+    }
+  ]
+}

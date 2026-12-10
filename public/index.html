@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja" data-edition="morning" data-font-scale="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日刊ダイジェスト — 広告なし・朝夕刊デジタル新聞</title>
+  <meta
+    name="description"
+    content="主要ニュースとAI・IT動向を朝刊・夕刊の1日2回、広告なし・3分で読める簡潔な要約でお届けする静的デジタル新聞。"
+  >
+  <meta name="theme-color" content="#F8F6F1">
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23171614'/%3E%3Crect x='6' y='6' width='52' height='52' rx='4' fill='none' stroke='%23F7F4EE' stroke-width='2'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-weight='700' font-size='34' fill='%23F7F4EE'%3E%E6%97%A5%3C/text%3E%3C/svg%3E"
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <div class="paper-shell">
+    <!-- Masthead / Edition Header -->
+    <header class="masthead" role="banner">
+      <div class="masthead-top-bar">
+        <span class="masthead-kicker">DAILY DIGITAL EDITION · AD-FREE</span>
+        <div class="reading-tools" aria-label="表示設定">
+          <span class="reading-tools-label">文字サイズ</span>
+          <div class="font-toggle" role="group" aria-label="文字サイズ切替">
+            <button
+              type="button"
+              id="font-normal-btn"
+              class="font-toggle-btn is-active"
+              data-scale="normal"
+              aria-pressed="true"
+            >標準</button>
+            <button
+              type="button"
+              id="font-large-btn"
+              class="font-toggle-btn"
+              data-scale="large"
+              aria-pressed="false"
+            >大</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="masthead-brand">
+        <h1 class="paper-title">日刊ダイジェスト</h1>
+        <p class="paper-subtitle">朝と夕、静かに要点だけを届けるデジタル新聞</p>
+      </div>
+
+      <div class="dateline" aria-live="polite">
+        <div class="dateline-primary">
+          <span id="edition-badge" class="edition-badge" data-edition="morning">朝刊</span>
+          <time id="issue-date" class="issue-date">読み込み中...</time>
+        </div>
+        <div class="dateline-meta">
+          <span id="published-time" class="meta-mono">--:-- JST 発行</span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span id="article-count-summary" class="meta-mono">-- 本</span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span id="issue-id-display" class="meta-mono">Beta v0.1</span>
+        </div>
+      </div>
+
+      <div id="editor-note-bar" class="editor-note-bar" hidden>
+        <span class="editor-note-label">編集メモ</span>
+        <p id="editor-note-text" class="editor-note-text"></p>
+      </div>
+    </header>
+
+    <!-- Sticky Navigation: Genre Tabs & Archive Switcher -->
+    <nav class="edition-nav" aria-label="ジャンルとバックナンバー">
+      <div class="edition-nav-inner">
+        <div
+          id="genre-tabs"
+          class="genre-tabs"
+          role="tablist"
+          aria-label="ニュースジャンル"
+        ></div>
+
+        <div class="archive-control">
+          <label for="archive-select" class="archive-label">バックナンバー</label>
+          <div class="select-wrap">
+            <select id="archive-select" class="archive-select" aria-label="過去の号を選択">
+              <option value="">読み込み中...</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Past Issue Banner -->
+    <div id="past-issue-banner" class="past-issue-banner" hidden>
+      <span id="past-issue-text">過去号を表示しています</span>
+      <button type="button" id="back-to-latest-btn" class="back-to-latest-btn">
+        最新号に戻る
+      </button>
+    </div>
+
+    <!-- Main Newspaper Content -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <!-- Loading Skeleton -->
+      <section id="loading-state" class="loading-state" aria-label="記事を読み込み中">
+        <div class="skeleton-lead">
+          <div class="skeleton-line skeleton-kicker"></div>
+          <div class="skeleton-line skeleton-title"></div>
+          <div class="skeleton-line skeleton-title short"></div>
+          <div class="skeleton-line skeleton-body"></div>
+          <div class="skeleton-line skeleton-body"></div>
+        </div>
+        <div class="skeleton-grid">
+          <div class="skeleton-card">
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-line skeleton-body"></div>
+            <div class="skeleton-line skeleton-body short"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-line skeleton-body"></div>
+            <div class="skeleton-line skeleton-body short"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Error State -->
+      <section id="error-state" class="status-panel" role="alert" hidden>
+        <h2 class="status-title">紙面データの読み込みに失敗しました</h2>
+        <p id="error-message" class="status-message">
+          ネットワーク状態をご確認のうえ、再読み込みしてください。
+        </p>
+        <button type="button" id="retry-btn" class="retry-btn">再読み込み</button>
+      </section>
+
+      <!-- Rendered Issue Articles -->
+      <div id="paper-content" class="paper-content" hidden>
+        <section id="lead-story-section" class="lead-story-section" aria-label="一面トップ記事"></section>
+        <div id="genre-sections" class="genre-sections"></div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="paper-footer" role="contentinfo">
+      <div class="footer-rules">
+        <p class="footer-policy">
+          <strong>掲載方針・著作権について：</strong>
+          本紙はAIによる独自見出し・簡潔な要点要約のみを掲載しており、記事本文の転載やニュース画像の引用は行っていません。記事の詳細は各出典メディアの公式リンクよりご覧ください。
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-brand">日刊ダイジェスト · Beta v0.1</span>
+        <a href="#top" id="back-to-top" class="back-to-top">紙面の先頭へ ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
