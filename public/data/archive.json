@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:12:18.938Z",
+  "updated_at": "2026-12-10T05:57:24.704Z",
   "max_items": 30,
   "total_issues": 2,
   "issues": [
@@ -9,9 +9,9 @@
       "edition": "morning",
       "edition_label": "朝刊",
       "published_at": "2026-12-10T07:00:00+09:00",
-      "editor_note": "今朝の主要トピックを3分で把握できるダイジェストです。日銀の政策運営見通しや国内外の半導体投資、生成AIエージェントの実務導入動向を厳選してお届けします。（Beta v0.1 サンプル号）",
-      "top_headline": "国内賃上げ動向と物価見通し、来週の金融政策会合に向け市場の関心高まる",
-      "article_count": 7,
+      "editor_note": "12月に入り寒さが増すなか、今朝は米利上げと円安の動き、そして過去最大規模で増えているニセ警察詐欺への注意喚起をお届けします。暮らしへの影響とあわせて3分で確認できる朝刊です。",
+      "top_headline": "米FRBが0.25%の利上げを決定、為替は一時1ドル161円台の円安に",
+      "article_count": 8,
       "genres": [
         {
           "id": "general-economy",
@@ -21,7 +21,7 @@
         {
           "id": "ai-it",
           "label": "AI・IT",
-          "count": 3
+          "count": 4
         }
       ],
       "path": "data/issues/2026-12-10-morning.json"
