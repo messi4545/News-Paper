@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-10T05:57:24.704Z",
+  "updated_at": "2026-12-10T09:31:16.184Z",
   "max_items": 30,
-  "total_issues": 2,
+  "total_issues": 3,
   "issues": [
+    {
+      "issue_id": "2026-12-10-evening",
+      "date": "2026-12-10",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-10T18:00:00+09:00",
+      "editor_note": "今日も一日お疲れさまでした。夕刊では日経平均の反発や物価の動きに加え、カーシェアの情報漏えい・SNSの給付金デマなど暮らしを守る注意点を厳選してお届けします。",
+      "top_headline": "日経平均が2日ぶりに反発、終値は459円高の5万9814円に",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-10-evening.json"
+    },
     {
       "issue_id": "2026-12-10-morning",
       "date": "2026-12-10",
