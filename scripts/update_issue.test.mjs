@@ -172,4 +172,21 @@ describe("publishIssue", () => {
       await rm(tempDir, { recursive: true, force: true });
     }
   });
+
+  it("preserves archive.json updated_at when re-publishing identical issue (idempotent)", async () => {
+    const tempDir = await mkdtemp(path.join(os.tmpdir(), "newspaper-idempotent-"));
+    try {
+      const sample = makeSampleIssue();
+      await publishIssue(sample, { dataDir: tempDir });
+      const firstArchiveRaw = await readFile(path.join(tempDir, "archive.json"), "utf8");
+
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      await publishIssue(sample, { dataDir: tempDir });
+      const secondArchiveRaw = await readFile(path.join(tempDir, "archive.json"), "utf8");
+
+      assert.equal(secondArchiveRaw, firstArchiveRaw);
+    } finally {
+      await rm(tempDir, { recursive: true, force: true });
+    }
+  });
 });

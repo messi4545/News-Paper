@@ -1,0 +1,120 @@
+name: Auto Publish Daily Digest
+
+on:
+  schedule:
+    # JST 07:05 / 07:20 (朝刊取得＋15分後リトライ)
+    - cron: "5,20 22 * * *"
+    # JST 18:05 / 18:20 (夕刊取得＋15分後リトライ)
+    - cron: "5,20 9 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Target date in YYYY-MM-DD (JST). Leave empty for today."
+        required: false
+        type: string
+        default: ""
+      edition:
+        description: "Target edition (all = morning & evening available for date)"
+        required: false
+        type: choice
+        default: "all"
+        options:
+          - all
+          - morning
+          - evening
+
+concurrency:
+  group: auto-publish-daily-digest
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch_publish_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies (when lockfile exists)
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            echo "No package-lock.json (zero external dependencies); skipping npm ci."
+          fi
+
+      - name: Fetch issue JSON(s) from Google Drive
+        id: fetch
+        env:
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+          TARGET_DATE: ${{ inputs.date }}
+          TARGET_EDITION: ${{ inputs.edition }}
+        run: node scripts/fetch_from_drive.mjs
+
+      - name: Update newspaper data and validate
+        if: steps.fetch.outputs.found == 'true'
+        env:
+          FETCHED_FILES: ${{ steps.fetch.outputs.files }}
+        run: |
+          set -euo pipefail
+          for file in $FETCHED_FILES; do
+            echo "Applying $file..."
+            node scripts/update_issue.mjs "$file"
+          done
+          npm run validate
+
+      - name: Check for git changes
+        id: git_diff
+        if: steps.fetch.outputs.found == 'true'
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+            git status --short
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            echo "No changes detected (already published). Skipping commit, push, and deploy."
+          fi
+
+      - name: Commit and push updated data to main
+        if: steps.fetch.outputs.found == 'true' && steps.git_diff.outputs.has_changes == 'true'
+        env:
+          ISSUES_LABEL: ${{ steps.fetch.outputs.issues }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/
+          git commit -m "chore(issue): auto-publish ${ISSUES_LABEL}"
+          git push origin HEAD:main
+
+      - name: Check Firebase deployment credentials
+        id: check_firebase
+        if: steps.fetch.outputs.found == 'true' && steps.git_diff.outputs.has_changes == 'true'
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: |
+          if [ -n "$FIREBASE_SA" ] && [ -n "$FIREBASE_PID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping Firebase Hosting deploy because FIREBASE_SERVICE_ACCOUNT secret or FIREBASE_PROJECT_ID repository variable is not configured yet."
+          fi
+
+      - name: Deploy static site to Firebase Hosting (live channel)
+        if: steps.fetch.outputs.found == 'true' && steps.git_diff.outputs.has_changes == 'true' && steps.check_firebase.outputs.ready == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}

@@ -287,20 +287,24 @@ function buildArchiveEntry(issue) {
   };
 }
 
-async function readExistingArchive(archivePath) {
+async function readExistingArchiveMeta(archivePath) {
   try {
     const raw = await readFile(archivePath, "utf8");
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
-      return parsed;
+      return { issues: parsed, updatedAt: null, maxItems: null };
     }
     if (parsed && Array.isArray(parsed.issues)) {
-      return parsed.issues;
+      return {
+        issues: parsed.issues,
+        updatedAt: typeof parsed.updated_at === "string" ? parsed.updated_at : null,
+        maxItems: typeof parsed.max_items === "number" ? parsed.max_items : null,
+      };
     }
-    return [];
+    return { issues: [], updatedAt: null, maxItems: null };
   } catch (err) {
     if (err && err.code === "ENOENT") {
-      return [];
+      return { issues: [], updatedAt: null, maxItems: null };
     }
     throw new Error(`Failed to read existing archive.json: ${err.message}`);
   }
@@ -335,13 +339,19 @@ export async function publishIssue(rawInput, options = {}) {
 
   const issue = validateAndNormalizeIssue(rawInput);
   const newEntry = buildArchiveEntry(issue);
-  const existingIssues = await readExistingArchive(archivePath);
+  const existingArchive = await readExistingArchiveMeta(archivePath);
+  const existingIssues = existingArchive.issues;
 
   const deduped = existingIssues.filter((item) => item && item.issue_id !== issue.issue_id);
   const updatedIssues = sortArchiveIssuesDesc([newEntry, ...deduped]).slice(0, maxArchiveIssues);
 
+  const archiveUnchanged =
+    existingArchive.updatedAt !== null &&
+    existingArchive.maxItems === maxArchiveIssues &&
+    JSON.stringify(existingIssues) === JSON.stringify(updatedIssues);
+
   const archivePayload = {
-    updated_at: new Date().toISOString(),
+    updated_at: archiveUnchanged ? existingArchive.updatedAt : new Date().toISOString(),
     max_items: maxArchiveIssues,
     total_issues: updatedIssues.length,
     issues: updatedIssues,
