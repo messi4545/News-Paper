@@ -1,0 +1,17 @@
+{
+  "name": "web-newspaper-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-cost, ad-free automated static Web Newspaper MVP on Firebase Hosting",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test scripts/*.test.mjs",
+    "validate": "node scripts/validate_all.mjs",
+    "publish-issue": "node scripts/update_issue.mjs",
+    "preview": "python3 -m http.server 8080 --directory public",
+    "deploy": "firebase deploy --only hosting"
+  }
+}

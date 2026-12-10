@@ -8,19 +8,31 @@ Firebase Hosting（Spark 無料プラン）のみで動作する完全静的構�
 ## ディレクトリ構成
 
 ```text
-web-newspaper-mvp/
-├── firebase.json                     # Firebase Hosting 設定（/data/**/*.json は no-cache）
-├── .firebaserc                       # Firebase プロジェクト紐付け設定
-├── README.md                         # セットアップ & Muse 日次運用ランブック
+News-Paper/
+├── firebase.json                         # Firebase Hosting 設定（/data/**/*.json は no-cache）
+├── .firebaserc                           # Firebase プロジェクト紐付け設定
+├── package.json                          # 依存ゼロのnpmスクリプト（test / validate / publish-issue / preview）
+├── README.md                             # セットアップ & Muse 日次運用ランブック
+├── .github/workflows/
+│   ├── ci.yml                            # Push / PR 時のユニットテスト & JSON全件整合性チェック
+│   └── deploy-hosting.yml                # main 更新時の Firebase Hosting 自動デプロイ（Secret設定で有効化）
+├── docs/
+│   ├── gemini_context/
+│   │   └── 2026-12-10_web-newspaper-firebase-mvp.md
+│   └── gemini_public_edition_prompt.md   # 公開版専用 Gemini Scheduled Task プロンプトテンプレート
 ├── scripts/
-│   └── update_issue.mjs              # 新規号JSONの検証・latest.json / archive.json 更新スクリプト
+│   ├── update_issue.mjs                  # 新規号JSONの検証・latest.json / archive.json 更新スクリプト
+│   ├── validate_all.mjs                  # public/data/ 配下の全JSON整合性・著作権チェック
+│   └── update_issue.test.mjs             # Node標準 test runner によるユニット＆結合テスト
 └── public/
-    ├── index.html                    # 紙面HTMLシェル
-    ├── styles.css                    # 編集デザイン・レスポンシブ紙面CSS
-    ├── app.js                        # JSON読込・ジャンルタブ・バックナンバー切替・文字サイズ切替
+    ├── index.html                        # 紙面HTMLシェル
+    ├── 404.html                          # 紙面デザイン統一の404ページ
+    ├── robots.txt                        # クローラー許可設定
+    ├── styles.css                        # 編集デザイン・レスポンシブ＆印刷対応CSS
+    ├── app.js                            # JSON読込・ジャンルタブ・バックナンバー切替・文字サイズ切替
     └── data/
-        ├── latest.json               # 最新号データ（トップページ表示対象）
-        ├── archive.json              # 過去号インデックス（最新30号を保持）
+        ├── latest.json                   # 最新号データ（トップページ表示対象）
+        ├── archive.json                  # 過去号インデックス（最新30号を保持）
         └── issues/
             ├── 2026-12-10-morning.json
             └── 2026-12-09-evening.json
@@ -155,3 +167,30 @@ node scripts/update_issue.mjs /path/to/new-issue.json && firebase deploy --only 
 4. `public/data/archive.json` への先頭追加・重複排除・降順ソート（最新30号まで保持）
 
 `firebase.json` により `/data/**/*.json` には `Cache-Control: no-cache, max-age=0` が付与されるため、デプロイ直後から読者に最新号が反映されます。
+
+### 3. 公開版 Gemini Scheduled Task プロンプト
+
+個人版ニュースレターと完全に分離された公開版 JSON 生成プロンプトは [docs/gemini_public_edition_prompt.md](docs/gemini_public_edition_prompt.md) を参照してください。
+
+---
+
+## テスト・データ検証 & GitHub Actions 自動デプロイ
+
+```bash
+# スクリプトのユニット・結合テストを実行（外部依存なし）
+npm test
+
+# public/data/ 配下の全号JSONと archive.json / latest.json の整合性・著作権チェック
+npm run validate
+```
+
+### GitHub Actions による Firebase Hosting 自動デプロイ（任意）
+
+本リポジトリには2つのワークフローが含まれています：
+- `.github/workflows/ci.yml`: `main` への push / PR ごとに `npm test` と `npm run validate` を自動実行します。
+- `.github/workflows/deploy-hosting.yml`: `public/` または `firebase.json` が `main` に push された際、自動で Firebase Hosting へデプロイします。
+
+自動デプロイを有効にするには、GitHub リポジトリの **Settings → Secrets and variables → Actions** に以下を登録してください（未登録時は安全にスキップされます）：
+1. **Secrets** に `FIREBASE_SERVICE_ACCOUNT`（Firebase Hosting デプロイ権限を持つサービスアカウントJSON）を登録
+2. **Variables** に `FIREBASE_PROJECT_ID`（対象 Firebase プロジェクトID）を登録
+

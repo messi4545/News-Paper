@@ -985,3 +985,26 @@ a:hover {
     animation: none;
   }
 }
+
+@media print {
+  body {
+    background: #ffffff;
+    background-image: none;
+  }
+
+  .reading-tools,
+  .edition-nav,
+  .past-issue-banner,
+  .back-to-top {
+    display: none !important;
+  }
+
+  .lead-story {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .article-card {
+    break-inside: avoid;
+  }
+}

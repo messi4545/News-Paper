@@ -321,6 +321,53 @@ async function writePrettyJson(targetPath, data) {
   await writeFile(targetPath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
 
+export async function publishIssue(rawInput, options = {}) {
+  const {
+    dataDir = DATA_DIR,
+    dryRun = false,
+    archiveOnly = false,
+    maxArchiveIssues = MAX_ARCHIVE_ISSUES,
+  } = options;
+
+  const issuesDir = path.join(dataDir, "issues");
+  const latestPath = path.join(dataDir, "latest.json");
+  const archivePath = path.join(dataDir, "archive.json");
+
+  const issue = validateAndNormalizeIssue(rawInput);
+  const newEntry = buildArchiveEntry(issue);
+  const existingIssues = await readExistingArchive(archivePath);
+
+  const deduped = existingIssues.filter((item) => item && item.issue_id !== issue.issue_id);
+  const updatedIssues = sortArchiveIssuesDesc([newEntry, ...deduped]).slice(0, maxArchiveIssues);
+
+  const archivePayload = {
+    updated_at: new Date().toISOString(),
+    max_items: maxArchiveIssues,
+    total_issues: updatedIssues.length,
+    issues: updatedIssues,
+  };
+
+  const issueTargetPath = path.join(issuesDir, `${issue.issue_id}.json`);
+
+  if (!dryRun) {
+    await mkdir(issuesDir, { recursive: true });
+    await writePrettyJson(issueTargetPath, issue);
+    if (!archiveOnly) {
+      await writePrettyJson(latestPath, issue);
+    }
+    await writePrettyJson(archivePath, archivePayload);
+  }
+
+  return {
+    issue,
+    archiveEntry: newEntry,
+    archivePayload,
+    issueTargetPath,
+    latestPath,
+    archivePath,
+  };
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
@@ -342,52 +389,35 @@ async function main() {
     throw new Error(`Invalid JSON in "${args.inputPath}": ${err.message}`);
   }
 
-  const issue = validateAndNormalizeIssue(parsedInput);
-  const newEntry = buildArchiveEntry(issue);
-  const existingIssues = await readExistingArchive(ARCHIVE_PATH);
-
-  const deduped = existingIssues.filter((item) => item && item.issue_id !== issue.issue_id);
-  const updatedIssues = sortArchiveIssuesDesc([newEntry, ...deduped]).slice(0, MAX_ARCHIVE_ISSUES);
-
-  const archivePayload = {
-    updated_at: new Date().toISOString(),
-    max_items: MAX_ARCHIVE_ISSUES,
-    total_issues: updatedIssues.length,
-    issues: updatedIssues,
-  };
-
-  const issueTargetPath = path.join(ISSUES_DIR, `${issue.issue_id}.json`);
+  const { issue, archiveEntry, archivePayload, issueTargetPath, latestPath, archivePath } =
+    await publishIssue(parsedInput, {
+      dryRun: args.dryRun,
+      archiveOnly: args.archiveOnly,
+    });
 
   if (args.dryRun) {
     console.log(`[DRY RUN] Validation succeeded for "${issue.issue_id}" (${issue.date} ${issue.edition_label}).`);
-    console.log(`  Articles: ${newEntry.article_count} across ${issue.genres.length} genre(s)`);
+    console.log(`  Articles: ${archiveEntry.article_count} across ${issue.genres.length} genre(s)`);
     console.log(`  Would write: ${path.relative(PROJECT_ROOT, issueTargetPath)}`);
     if (!args.archiveOnly) {
-      console.log(`  Would update: ${path.relative(PROJECT_ROOT, LATEST_PATH)}`);
+      console.log(`  Would update: ${path.relative(PROJECT_ROOT, latestPath)}`);
     }
     console.log(
-      `  Would update: ${path.relative(PROJECT_ROOT, ARCHIVE_PATH)} (${updatedIssues.length} issue(s) retained)`
+      `  Would update: ${path.relative(PROJECT_ROOT, archivePath)} (${archivePayload.total_issues} issue(s) retained)`
     );
     return;
   }
 
-  await mkdir(ISSUES_DIR, { recursive: true });
-  await writePrettyJson(issueTargetPath, issue);
-  if (!args.archiveOnly) {
-    await writePrettyJson(LATEST_PATH, issue);
-  }
-  await writePrettyJson(ARCHIVE_PATH, archivePayload);
-
   console.log(`Published issue "${issue.issue_id}" (${issue.date} ${issue.edition_label}).`);
-  console.log(`  Articles: ${newEntry.article_count} across ${issue.genres.length} genre(s)`);
+  console.log(`  Articles: ${archiveEntry.article_count} across ${issue.genres.length} genre(s)`);
   console.log(`  Issue file:   ${path.relative(PROJECT_ROOT, issueTargetPath)}`);
   if (!args.archiveOnly) {
-    console.log(`  Latest file:  ${path.relative(PROJECT_ROOT, LATEST_PATH)}`);
+    console.log(`  Latest file:  ${path.relative(PROJECT_ROOT, latestPath)}`);
   } else {
     console.log(`  Latest file:  (skipped due to --archive-only)`);
   }
   console.log(
-    `  Archive file: ${path.relative(PROJECT_ROOT, ARCHIVE_PATH)} (${updatedIssues.length}/${MAX_ARCHIVE_ISSUES} issues)`
+    `  Archive file: ${path.relative(PROJECT_ROOT, archivePath)} (${archivePayload.total_issues}/${MAX_ARCHIVE_ISSUES} issues)`
   );
 }
 
