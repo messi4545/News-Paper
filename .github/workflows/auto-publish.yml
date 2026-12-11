@@ -1,11 +1,25 @@
 name: Auto Publish Daily Digest
 
 on:
-  schedule:
+    schedule:
     # JST 07:05 / 07:20 (朝刊取得＋15分後リトライ)
     - cron: "5,20 22 * * *"
+    # JST 07:45 (朝刊リトライ)
+    - cron: "45 22 * * *"
+    # JST 08:30 (朝刊リトライ)
+    - cron: "30 23 * * *"
+    # JST 09:30 (朝刊リトライ)
+    - cron: "30 0 * * *"
+    # JST 11:30 (朝刊・大幅遅延時の救済)
+    - cron: "30 2 * * *"
     # JST 18:05 / 18:20 (夕刊取得＋15分後リトライ)
     - cron: "5,20 9 * * *"
+    # JST 18:45 (夕刊リトライ)
+    - cron: "45 9 * * *"
+    # JST 19:30 (夕刊リトライ)
+    - cron: "30 10 * * *"
+    # JST 20:30 (夕刊リトライ)
+    - cron: "30 11 * * *"
   workflow_dispatch:
     inputs:
       date:
