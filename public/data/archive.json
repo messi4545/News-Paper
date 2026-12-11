@@ -1,8 +1,54 @@
 {
-  "updated_at": "2026-12-10T09:31:16.184Z",
+  "updated_at": "2026-12-11T09:51:50.068Z",
   "max_items": 30,
-  "total_issues": 3,
+  "total_issues": 5,
   "issues": [
+    {
+      "issue_id": "2026-12-11-evening",
+      "date": "2026-12-11",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-11T18:00:00+09:00",
+      "editor_note": "11日の東京市場は日経平均が2,249円安と大幅下落しました。夕刊では株価急落や円安けん制、サントリーの出荷停止、さらに日立とSakana AIの提携など日中の重要ニュースをお届けします。",
+      "top_headline": "日経平均が2,249円安の5万7564円、AI投資懸念で大幅下落",
+      "article_count": 8,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 4
+        }
+      ],
+      "path": "data/issues/2026-12-11-evening.json"
+    },
+    {
+      "issue_id": "2026-12-11-morning",
+      "date": "2026-12-11",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-11T07:00:00+09:00",
+      "editor_note": "今朝は日銀の政策金利1.5%への引き上げ調整やNYダウ急落、ノーベル化学賞・硤合憲三氏へのメダル授与、さらに米誌タイム「今年の人」にAI企業トップが選ばれた話題をお届けします。",
+      "top_headline": "日銀が政策金利1.5%へ引き上げ調整、31年ぶり高水準で年3回利上げ視野",
+      "article_count": 9,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 5
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 4
+        }
+      ],
+      "path": "data/issues/2026-12-11-morning.json"
+    },
     {
       "issue_id": "2026-12-10-evening",
       "date": "2026-12-10",
