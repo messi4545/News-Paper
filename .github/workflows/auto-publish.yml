@@ -1,7 +1,7 @@
 name: Auto Publish Daily Digest
 
 on:
-    schedule:
+  schedule:
     # JST 07:05 / 07:20 (朝刊取得＋15分後リトライ)
     - cron: "5,20 22 * * *"
     # JST 07:45 (朝刊リトライ)
