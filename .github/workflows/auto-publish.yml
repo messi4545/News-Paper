@@ -2,24 +2,23 @@ name: Auto Publish Daily Digest
 
 on:
   schedule:
-    # JST 07:05 / 07:20 (朝刊取得＋15分後リトライ)
-    - cron: "5,20 22 * * *"
-    # JST 07:45 (朝刊リトライ)
-    - cron: "45 22 * * *"
-    # JST 08:30 (朝刊リトライ)
-    - cron: "30 23 * * *"
-    # JST 09:30 (朝刊リトライ)
-    - cron: "30 0 * * *"
-    # JST 11:30 (朝刊・大幅遅延時の救済)
-    - cron: "30 2 * * *"
-    # JST 18:05 / 18:20 (夕刊取得＋15分後リトライ)
-    - cron: "5,20 9 * * *"
-    # JST 18:45 (夕刊リトライ)
-    - cron: "45 9 * * *"
-    # JST 19:30 (夕刊リトライ)
-    - cron: "30 10 * * *"
-    # JST 20:30 (夕刊リトライ)
-    - cron: "30 11 * * *"
+    # 朝刊取得 & リトライ枠 (:00 / :30 のGitHub高負荷ドロップ帯を避け、単一値cronで明示登録)
+    - cron: '7 22 * * *'    # JST 07:07 (朝刊取得)
+    - cron: '22 22 * * *'   # JST 07:22 (朝刊リトライ1)
+    - cron: '47 22 * * *'   # JST 07:47 (朝刊リトライ2)
+    - cron: '32 23 * * *'   # JST 08:32 (朝刊リトライ3)
+    - cron: '32 0 * * *'    # JST 09:32 (朝刊リトライ4)
+    - cron: '32 2 * * *'    # JST 11:32 (朝刊・大幅遅延時の救済)
+    # 夕刊取得 & リトライ枠
+    - cron: '7 9 * * *'     # JST 18:07 (夕刊取得)
+    - cron: '22 9 * * *'    # JST 18:22 (夕刊リトライ1)
+    - cron: '47 9 * * *'    # JST 18:47 (夕刊リトライ2)
+    - cron: '32 10 * * *'   # JST 19:32 (夕刊リトライ3)
+    - cron: '32 11 * * *'   # JST 20:32 (夕刊リトライ4)
+    # 一時的な発火確認枠 (確認完了後に削除)
+    - cron: '54 1 * * *'    # JST 10:54 (検証枠1)
+    - cron: '3 2 * * *'     # JST 11:03 (検証枠2)
+    - cron: '13 2 * * *'    # JST 11:13 (検証枠3)
   workflow_dispatch:
     inputs:
       date:
@@ -48,6 +47,13 @@ jobs:
   fetch_publish_deploy:
     runs-on: ubuntu-latest
     steps:
+      - name: Log trigger context
+        run: |
+          echo "event_name=${GITHUB_EVENT_NAME}"
+          echo "schedule=${{ github.event.schedule }}"
+          echo "utc=$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          echo "jst=$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S JST')"
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
@@ -71,8 +77,8 @@ jobs:
         env:
           GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
-          TARGET_DATE: ${{ inputs.date }}
-          TARGET_EDITION: ${{ inputs.edition }}
+          TARGET_DATE: ${{ github.event.inputs.date || inputs.date || '' }}
+          TARGET_EDITION: ${{ github.event.inputs.edition || inputs.edition || '' }}
         run: node scripts/fetch_from_drive.mjs
 
       - name: Update newspaper data and validate
