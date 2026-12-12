@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-11T09:51:50.068Z",
+  "updated_at": "2026-12-12T03:18:34.862Z",
   "max_items": 30,
-  "total_issues": 5,
+  "total_issues": 6,
   "issues": [
+    {
+      "issue_id": "2026-12-12-morning",
+      "date": "2026-12-12",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-12T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は臨時国会の会期延長と防衛費66.3兆円の方針、原油急落を受けた米国株の動き、さらに食べログやイラストACなど相次ぐ不正アクセスへの注意点をお届けします。",
+      "top_headline": "今国会の会期を23日まで11日間延長、与党は消費税減税法案などの成立目指す",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-12-morning.json"
+    },
     {
       "issue_id": "2026-12-11-evening",
       "date": "2026-12-11",
