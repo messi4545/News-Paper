@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-12T09:44:46.704Z",
+  "updated_at": "2026-12-12T22:44:45.940Z",
   "max_items": 30,
-  "total_issues": 7,
+  "total_issues": 8,
   "issues": [
+    {
+      "issue_id": "2026-12-13-morning",
+      "date": "2026-12-13",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-13T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は年明け以降の食品値上げやネット限定の定期預金金利引き上げなど、家計に直結する話題を中心にまとめました。全日空の会員サービス不具合やChromeの更新情報もあわせてご確認ください。",
+      "top_headline": "年明け以降の食品値上げ、24社で計1339品目に　パンや冷凍食品も",
+      "article_count": 8,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 4
+        }
+      ],
+      "path": "data/issues/2026-12-13-morning.json"
+    },
     {
       "issue_id": "2026-12-12-evening",
       "date": "2026-12-12",
