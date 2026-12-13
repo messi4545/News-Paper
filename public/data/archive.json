@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-12T22:44:45.940Z",
+  "updated_at": "2026-12-13T09:31:38.409Z",
   "max_items": 30,
-  "total_issues": 8,
+  "total_issues": 9,
   "issues": [
+    {
+      "issue_id": "2026-12-13-evening",
+      "date": "2026-12-13",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-13T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は今週の日銀利上げ観測と住宅ローンへの影響、中小企業の法人税特例見直しなど暮らしに関わる動きをまとめました。国税庁サイトの復旧や次世代通信による遠隔診療の実証もお届けします。",
+      "top_headline": "日銀、今週1.5％へ利上げ公算大　住宅ローン金利上昇で家計負担増も",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-13-evening.json"
+    },
     {
       "issue_id": "2026-12-13-morning",
       "date": "2026-12-13",
