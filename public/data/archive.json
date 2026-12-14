@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-13T22:44:46.460Z",
+  "updated_at": "2026-12-14T09:44:46.310Z",
   "max_items": 30,
-  "total_issues": 10,
+  "total_issues": 11,
   "issues": [
+    {
+      "issue_id": "2026-12-14-evening",
+      "date": "2026-12-14",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-14T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は来年4月から食料品を1％にする消費税減税法の成立や、65歳以上の介護保険料への金融所得反映方針、今年の漢字「嵐」の発表をまとめました。ヨドバシのメール流出などIT情報もご覧ください。",
+      "top_headline": "消費税減税法が成立、来年4月から食料品1％へ　参院で47年ぶり逆転可決",
+      "article_count": 9,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 5
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 4
+        }
+      ],
+      "path": "data/issues/2026-12-14-evening.json"
+    },
     {
       "issue_id": "2026-12-14-morning",
       "date": "2026-12-14",
