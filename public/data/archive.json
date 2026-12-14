@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-14T09:44:46.310Z",
+  "updated_at": "2026-12-14T22:44:48.422Z",
   "max_items": 30,
-  "total_issues": 11,
+  "total_issues": 12,
   "issues": [
+    {
+      "issue_id": "2026-12-15-morning",
+      "date": "2026-12-15",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-15T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は米マイアミでのG20サミット開幕やニューヨーク市場の動き、常陸宮さまご入院の続報をまとめました。iPhoneの新機能やAI自動運転の安全基準づくりもご紹介します。",
+      "top_headline": "G20サミットが米マイアミで開幕　AIや経済成長を議論、米中は4回目会談へ",
+      "article_count": 6,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 3
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-15-morning.json"
+    },
     {
       "issue_id": "2026-12-14-evening",
       "date": "2026-12-14",
