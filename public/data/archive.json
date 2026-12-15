@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-14T22:44:48.422Z",
+  "updated_at": "2026-12-15T09:44:54.244Z",
   "max_items": 30,
-  "total_issues": 12,
+  "total_issues": 13,
   "issues": [
+    {
+      "issue_id": "2026-12-15-evening",
+      "date": "2026-12-15",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-15T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕はG20のAI発言を受けた日経平均の反落や高市首相と習主席の握手、ユーロ紙幣初の全面刷新をまとめました。Apple製品の一斉セキュリティ更新やdカードのAI導入もご覧ください。",
+      "top_headline": "日経平均終値は485円安の5万8198円　G20のAI懸念発言で半導体株下落",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-15-evening.json"
+    },
     {
       "issue_id": "2026-12-15-morning",
       "date": "2026-12-15",
