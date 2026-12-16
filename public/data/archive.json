@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-15T22:02:29.215Z",
+  "updated_at": "2026-12-16T09:44:46.594Z",
   "max_items": 30,
-  "total_issues": 14,
+  "total_issues": 15,
   "issues": [
+    {
+      "issue_id": "2026-12-16-evening",
+      "date": "2026-12-16",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-16T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は日経平均の続落やG20閉幕と米中首脳会談の動き、週末の東京都心の初雪予報をまとめました。OpenAIと日本政府のサイバー防御連携や家族を見守るAI新機能もご覧ください。",
+      "top_headline": "日経平均続落、終値165円安の5万8033円　一時1300円超安から戻す",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-16-evening.json"
+    },
     {
       "issue_id": "2026-12-16-morning",
       "date": "2026-12-16",
