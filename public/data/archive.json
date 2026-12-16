@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-16T09:44:46.594Z",
+  "updated_at": "2026-12-16T22:44:47.179Z",
   "max_items": 30,
-  "total_issues": 15,
+  "total_issues": 16,
   "issues": [
+    {
+      "issue_id": "2026-12-17-morning",
+      "date": "2026-12-17",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-17T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は70歳以上の医療費窓口負担見直しの先送り論やNYダウの6営業日ぶり反発、安保3文書の閣議決定方針をまとめました。りそな銀行の不正アクセスや2027年サイバー脅威予測もご覧ください。",
+      "top_headline": "70歳以上の医療費負担見直し、自民内に先送り論浮上　参院選への影響を懸念",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-17-morning.json"
+    },
     {
       "issue_id": "2026-12-16-evening",
       "date": "2026-12-16",
