@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-16T22:44:47.179Z",
+  "updated_at": "2026-12-17T10:45:39.030Z",
   "max_items": 30,
-  "total_issues": 16,
+  "total_issues": 17,
   "issues": [
+    {
+      "issue_id": "2026-12-17-evening",
+      "date": "2026-12-17",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-17T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は6万円に迫る日経平均の大幅反発や、過去最高を更新した個人金融資産、イオンの年末年始値下げをまとめました。Googleの防御特化AIやPHPの緊急更新情報もご確認ください。",
+      "top_headline": "日経平均終値は1732円高の5万9765円　3営業日ぶり大幅反発、6万円に迫る",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-17-evening.json"
+    },
     {
       "issue_id": "2026-12-17-morning",
       "date": "2026-12-17",
