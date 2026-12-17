@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-17T10:45:39.030Z",
+  "updated_at": "2026-12-17T22:44:56.436Z",
   "max_items": 30,
-  "total_issues": 17,
+  "total_issues": 18,
   "issues": [
+    {
+      "issue_id": "2026-12-18-morning",
+      "date": "2026-12-18",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-18T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は1057ドル高と急伸したNYダウや欧州中央銀行の追加利上げ、台湾発言を巡る米中の食い違いをまとめました。PHP脆弱性による官民サイト停止やソニー銀行の続報もご確認ください。",
+      "top_headline": "NYダウ急伸、1057ドル高の4万8973ドル　AI・半導体関連に買い戻し",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-18-morning.json"
+    },
     {
       "issue_id": "2026-12-17-evening",
       "date": "2026-12-17",
