@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-18T10:32:26.931Z",
+  "updated_at": "2026-12-18T22:45:04.857Z",
   "max_items": 30,
-  "total_issues": 19,
+  "total_issues": 20,
   "issues": [
+    {
+      "issue_id": "2026-12-19-morning",
+      "date": "2026-12-19",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-19T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は北海道東方沖の震度5強地震に伴う後発地震注意情報の発表や、3メガバンクの普通預金金利0.60％への引き上げをまとめました。メルカリの情報流出やスマホ法1年の報告もご確認ください。",
+      "top_headline": "北海道東方沖で最大震度5強　気象庁が「後発地震注意情報」を発表、1週間注意",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-19-morning.json"
+    },
     {
       "issue_id": "2026-12-18-evening",
       "date": "2026-12-18",
