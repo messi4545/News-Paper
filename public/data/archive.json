@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-17T22:44:56.436Z",
+  "updated_at": "2026-12-18T10:32:26.931Z",
   "max_items": 30,
-  "total_issues": 18,
+  "total_issues": 19,
   "issues": [
+    {
+      "issue_id": "2026-12-18-evening",
+      "date": "2026-12-18",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-18T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は日銀による37年ぶり年3回目の利上げ決定と日経平均の6万円台回復、税制改正大綱・安保3文書の決定をまとめました。年末年始のサイト計画停止や国産AI開発の初成果もご覧ください。",
+      "top_headline": "日銀が政策金利を1.5％程度へ利上げ決定　年3回はバブル期以来37年ぶり",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-18-evening.json"
+    },
     {
       "issue_id": "2026-12-18-morning",
       "date": "2026-12-18",
