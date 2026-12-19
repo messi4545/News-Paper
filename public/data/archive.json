@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-19T09:44:52.203Z",
+  "updated_at": "2026-12-19T22:44:50.413Z",
   "max_items": 30,
-  "total_issues": 21,
+  "total_issues": 22,
   "issues": [
+    {
+      "issue_id": "2026-12-20-morning",
+      "date": "2026-12-20",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-20T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は関東の大雪恐れに伴うJR運休や道路規制の見通し、5年間で66.3兆円の防衛費、子どものSNS対策方針をまとめました。majicaやピザハットの情報漏えいもご確認ください。",
+      "top_headline": "関東の大雪恐れで交通に影響　JR中央線特急18本運休、高速道路の通行止めも懸念",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-20-morning.json"
+    },
     {
       "issue_id": "2026-12-19-evening",
       "date": "2026-12-19",
