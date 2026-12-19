@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-18T22:45:04.857Z",
+  "updated_at": "2026-12-19T09:44:52.203Z",
   "max_items": 30,
-  "total_issues": 20,
+  "total_issues": 21,
   "issues": [
+    {
+      "issue_id": "2026-12-19-evening",
+      "date": "2026-12-19",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-19T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕はあす20日朝からの関東甲信の雪予報と北海道震度5強地震の続報、トランプ米大統領の対韓・対中発言をまとめました。カメラ越しに助言する対話AIの最新動向やPHP修正版もご覧ください。",
+      "top_headline": "関東甲信で20日朝から広く雪や雨、東京23区でも5cm降雪予報　山沿いは大雪",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-19-evening.json"
+    },
     {
       "issue_id": "2026-12-19-morning",
       "date": "2026-12-19",
