@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-19T22:44:50.413Z",
+  "updated_at": "2026-12-20T09:44:49.969Z",
   "max_items": 30,
-  "total_issues": 22,
+  "total_issues": 23,
   "issues": [
+    {
+      "issue_id": "2026-12-20-evening",
+      "date": "2026-12-20",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-20T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は関東で降り始めた雪と欠航・通行止めの最新情報、米国防総省の防衛費増額要求、全国高校駅伝の結果をまとめました。AI安全研究者の退社や1Passwordの調査報告もご覧ください。",
+      "top_headline": "関東で雪降り始め、東京23区も大雪の恐れ　羽田発着の欠航や高速通行止め続く",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-20-evening.json"
+    },
     {
       "issue_id": "2026-12-20-morning",
       "date": "2026-12-20",
