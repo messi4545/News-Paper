@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-20T22:44:49.085Z",
+  "updated_at": "2026-12-21T09:30:31.333Z",
   "max_items": 30,
-  "total_issues": 24,
+  "total_issues": 25,
   "issues": [
+    {
+      "issue_id": "2026-12-21-evening",
+      "date": "2026-12-21",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-21T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は3日続伸し6万1438円となった日経平均や、初めて6割を下回った高市内閣の支持率、米国の72年ぶり移民流出超過をまとめました。Nottaのサービス停止や次世代暗号の前倒し移行もご覧ください。",
+      "top_headline": "日経平均終値は956円高の6万1438円、3日続伸　東証プライム7割が上昇",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-21-evening.json"
+    },
     {
       "issue_id": "2026-12-21-morning",
       "date": "2026-12-21",
