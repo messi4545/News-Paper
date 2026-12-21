@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-21T09:30:31.333Z",
+  "updated_at": "2026-12-21T22:44:50.204Z",
   "max_items": 30,
-  "total_issues": 25,
+  "total_issues": 26,
   "issues": [
+    {
+      "issue_id": "2026-12-22-morning",
+      "date": "2026-12-22",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-22T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は5万ドル目前まで続伸したNYダウや国連史上初の女性暫定事務総長の推薦、皇室費用の30年ぶり見直しをまとめました。生成AI悪用の詐欺トレンドや大学証明書流出もご確認ください。",
+      "top_headline": "NYダウ4日続伸、225ドル高の4万9799ドル　節目の5万ドル目前に迫る",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-22-morning.json"
+    },
     {
       "issue_id": "2026-12-21-evening",
       "date": "2026-12-21",
