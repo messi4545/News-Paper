@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-21T22:44:50.204Z",
+  "updated_at": "2026-12-22T09:44:50.227Z",
   "max_items": 30,
-  "total_issues": 26,
+  "total_issues": 27,
   "issues": [
+    {
+      "issue_id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-22T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕はマイナポータルへの不正アクセスによる電子申請停止や4日ぶり下落の日経平均、先端半導体クラウドの規制方針をまとめました。OpenAIの防御特化AIやNTTの次世代暗号支援もご覧ください。",
+      "top_headline": "マイナポータルに不正アクセス、自治体への電子申請を停止　急ぐ手続きは窓口へ",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-22-evening.json"
+    },
     {
       "issue_id": "2026-12-22-morning",
       "date": "2026-12-22",
