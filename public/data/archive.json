@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-22T09:44:50.227Z",
+  "updated_at": "2026-12-22T22:44:53.750Z",
   "max_items": 30,
-  "total_issues": 27,
+  "total_issues": 28,
   "issues": [
+    {
+      "issue_id": "2026-12-23-morning",
+      "date": "2026-12-23",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-23T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は米半導体規制法案を受けたNYダウ5日ぶり反落やスペースXの宇宙船「完全回収」初成功、臨時国会の会期末をまとめました。情報処理試験の刷新や銀行アプリのOS更新注意喚起もご確認ください。",
+      "top_headline": "NYダウ5日ぶり反落、18ドル安の4万9781ドル　米半導体規制法案でAI株安",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-23-morning.json"
+    },
     {
       "issue_id": "2026-12-22-evening",
       "date": "2026-12-22",
