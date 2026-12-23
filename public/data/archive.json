@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-22T22:44:53.750Z",
+  "updated_at": "2026-12-23T09:44:50.567Z",
   "max_items": 30,
-  "total_issues": 28,
+  "total_issues": 29,
   "issues": [
+    {
+      "issue_id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-23T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は151.7兆円となった来年度予算案や816円安の日経平均、過去最低31位の労働生産性、衆院定数削減法案の委員会可決をまとめました。生成AIの偽サイト誘導や脆弱性急増もご覧ください。",
+      "top_headline": "来年度予算案は151.7兆円、今年度当初から約30兆円増　税収は過去最大の99兆円台",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-23-evening.json"
+    },
     {
       "issue_id": "2026-12-23-morning",
       "date": "2026-12-23",
