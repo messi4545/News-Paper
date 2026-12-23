@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-23T09:44:50.567Z",
+  "updated_at": "2026-12-23T22:44:49.154Z",
   "max_items": 30,
-  "total_issues": 29,
+  "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-24T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は米中貿易戦争の休戦6か月延長合意や2週間ぶりに5万ドル台を回復したNYダウ、臨時国会の閉幕、京成押上線の運転見合わせをまとめました。AI監視機能やNHK ONEの不正アクセスもご確認ください。",
+      "top_headline": "米中貿易戦争の休戦期限、6か月延長で合意　関税・重要鉱物の対立回避",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-24-morning.json"
+    },
     {
       "issue_id": "2026-12-23-evening",
       "date": "2026-12-23",
