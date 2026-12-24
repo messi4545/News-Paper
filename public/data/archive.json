@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-24T09:13:40.820Z",
+  "updated_at": "2026-12-24T22:44:51.641Z",
   "max_items": 30,
   "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2026-12-25-morning",
+      "date": "2026-12-25",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-25T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は全面高で続伸したNYダウや高齢者医療費負担見直しの工程表策定、京成押上線の運転再開見通しをまとめました。アイリスオーヤマの流出拡大やAI安全診断の強化もご確認ください。",
+      "top_headline": "NYダウ432ドル高の5万539ドル、全面高で続伸　米中懸念後退と年末相場期待",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-25-morning.json"
+    },
     {
       "issue_id": "2026-12-24-evening",
       "date": "2026-12-24",
@@ -669,29 +692,6 @@
         }
       ],
       "path": "data/issues/2026-12-10-evening.json"
-    },
-    {
-      "issue_id": "2026-12-10-morning",
-      "date": "2026-12-10",
-      "edition": "morning",
-      "edition_label": "朝刊",
-      "published_at": "2026-12-10T07:00:00+09:00",
-      "editor_note": "12月に入り寒さが増すなか、今朝は米利上げと円安の動き、そして過去最大規模で増えているニセ警察詐欺への注意喚起をお届けします。暮らしへの影響とあわせて3分で確認できる朝刊です。",
-      "top_headline": "米FRBが0.25%の利上げを決定、為替は一時1ドル161円台の円安に",
-      "article_count": 8,
-      "genres": [
-        {
-          "id": "general-economy",
-          "label": "一般・経済",
-          "count": 4
-        },
-        {
-          "id": "ai-it",
-          "label": "AI・IT",
-          "count": 4
-        }
-      ],
-      "path": "data/issues/2026-12-10-morning.json"
     }
   ]
 }
