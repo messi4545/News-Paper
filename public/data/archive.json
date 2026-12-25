@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-24T22:44:51.641Z",
+  "updated_at": "2026-12-25T09:24:36.056Z",
   "max_items": 30,
   "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2026-12-25-evening",
+      "date": "2026-12-25",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-25T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は過去最大の151.6兆円となった来年度予算案の閣議決定や次期「思いやり予算」の日米合意、日経平均の反落をまとめました。マイナポータル約30万人分の流出やセカストのクレカ漏えいもご確認ください。",
+      "top_headline": "2027年度予算案を閣議決定、過去最大の151.6兆円　初の150兆円超え",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-25-evening.json"
+    },
     {
       "issue_id": "2026-12-25-morning",
       "date": "2026-12-25",
@@ -669,29 +692,6 @@
         }
       ],
       "path": "data/issues/2026-12-11-morning.json"
-    },
-    {
-      "issue_id": "2026-12-10-evening",
-      "date": "2026-12-10",
-      "edition": "evening",
-      "edition_label": "夕刊",
-      "published_at": "2026-12-10T18:00:00+09:00",
-      "editor_note": "今日も一日お疲れさまでした。夕刊では日経平均の反発や物価の動きに加え、カーシェアの情報漏えい・SNSの給付金デマなど暮らしを守る注意点を厳選してお届けします。",
-      "top_headline": "日経平均が2日ぶりに反発、終値は459円高の5万9814円に",
-      "article_count": 7,
-      "genres": [
-        {
-          "id": "general-economy",
-          "label": "一般・経済",
-          "count": 4
-        },
-        {
-          "id": "ai-it",
-          "label": "AI・IT",
-          "count": 3
-        }
-      ],
-      "path": "data/issues/2026-12-10-evening.json"
     }
   ]
 }
