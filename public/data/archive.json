@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-26T22:44:50.438Z",
+  "updated_at": "2026-12-27T09:18:37.081Z",
   "max_items": 30,
   "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2026-12-27-evening",
+      "date": "2026-12-27",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-27T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は先進医薬品の開発・製造を支援する5年間1000億円の新制度や空飛ぶクルマの生産能力5倍計画、露ウクライナの戦闘再開をまとめました。AI攻撃の低コスト化やiOS更新情報もご確認ください。",
+      "top_headline": "先進医薬品の開発・製造に新支援制度、5年で1000億円　「ドラッグロス」対策",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-27-evening.json"
+    },
     {
       "issue_id": "2026-12-27-morning",
       "date": "2026-12-27",
@@ -669,29 +692,6 @@
         }
       ],
       "path": "data/issues/2026-12-13-morning.json"
-    },
-    {
-      "issue_id": "2026-12-12-evening",
-      "date": "2026-12-12",
-      "edition": "evening",
-      "edition_label": "夕刊",
-      "published_at": "2026-12-12T18:00:00+09:00",
-      "editor_note": "週末の夕刊は、ウクライナ年末年始の一時停戦合意や日米共同世論調査の結果に加え、全銀協の情報漏えい注意喚起やOpenAIの最新モデル「GPT-6.3 Astra」発表をお届けします。",
-      "top_headline": "ロシアとウクライナが年末年始に一時停戦へ、米露首脳の電話会談で一致",
-      "article_count": 8,
-      "genres": [
-        {
-          "id": "general-economy",
-          "label": "一般・経済",
-          "count": 4
-        },
-        {
-          "id": "ai-it",
-          "label": "AI・IT",
-          "count": 4
-        }
-      ],
-      "path": "data/issues/2026-12-12-evening.json"
     }
   ]
 }
