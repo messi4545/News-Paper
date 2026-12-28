@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-28T09:44:53.793Z",
+  "updated_at": "2026-12-28T22:44:50.864Z",
   "max_items": 30,
   "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2026-12-29-morning",
+      "date": "2026-12-29",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-29T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝はキューバ攻撃を受けたNYダウ反落や追加利上げ継続論が相次いだ日銀「主な意見」、トランプ大統領の会見をまとめました。古いiOSを狙う攻撃急増や年末年始の相談窓口休止もご確認ください。",
+      "top_headline": "NYダウ57ドル安の5万481ドル、3営業日ぶり反落　キューバ攻撃で地政学リスク警戒",
+      "article_count": 6,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 3
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-29-morning.json"
+    },
     {
       "issue_id": "2026-12-28-evening",
       "date": "2026-12-28",
@@ -669,29 +692,6 @@
         }
       ],
       "path": "data/issues/2026-12-14-evening.json"
-    },
-    {
-      "issue_id": "2026-12-14-morning",
-      "date": "2026-12-14",
-      "edition": "morning",
-      "edition_label": "朝刊",
-      "published_at": "2026-12-14T07:00:00+09:00",
-      "editor_note": "おはようございます。今朝は米政府閉鎖の回避や原付きバイク市場の変化、マイアミでの米中首脳会談に向けた動きをまとめました。ソースネクスト不正アクセスの最終報など、身近な安全情報もご確認ください。",
-      "top_headline": "米上院がつなぎ予算可決、政府閉鎖を回避へ　来年3月19日までの資金確保",
-      "article_count": 8,
-      "genres": [
-        {
-          "id": "general-economy",
-          "label": "一般・経済",
-          "count": 4
-        },
-        {
-          "id": "ai-it",
-          "label": "AI・IT",
-          "count": 4
-        }
-      ],
-      "path": "data/issues/2026-12-14-morning.json"
     }
   ]
 }
