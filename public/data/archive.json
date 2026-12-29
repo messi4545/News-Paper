@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-28T22:44:50.864Z",
+  "updated_at": "2026-12-29T09:44:50.064Z",
   "max_items": 30,
   "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2026-12-29-evening",
+      "date": "2026-12-29",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-29T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は808円高で6万円台を回復した日経平均や三菱電機のデジタル人材報奨金制度、東海道新幹線の帰省ピークをまとめました。マイナポータルの年末年始停止やGeminiの暗号対策もご確認ください。",
+      "top_headline": "日経平均808円高の6万755円、3営業日ぶり反発で6万円台回復　半導体株買い戻し",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-29-evening.json"
+    },
     {
       "issue_id": "2026-12-29-morning",
       "date": "2026-12-29",
@@ -669,29 +692,6 @@
         }
       ],
       "path": "data/issues/2026-12-15-morning.json"
-    },
-    {
-      "issue_id": "2026-12-14-evening",
-      "date": "2026-12-14",
-      "edition": "evening",
-      "edition_label": "夕刊",
-      "published_at": "2026-12-14T18:00:00+09:00",
-      "editor_note": "こんばんは。今夕は来年4月から食料品を1％にする消費税減税法の成立や、65歳以上の介護保険料への金融所得反映方針、今年の漢字「嵐」の発表をまとめました。ヨドバシのメール流出などIT情報もご覧ください。",
-      "top_headline": "消費税減税法が成立、来年4月から食料品1％へ　参院で47年ぶり逆転可決",
-      "article_count": 9,
-      "genres": [
-        {
-          "id": "general-economy",
-          "label": "一般・経済",
-          "count": 5
-        },
-        {
-          "id": "ai-it",
-          "label": "AI・IT",
-          "count": 4
-        }
-      ],
-      "path": "data/issues/2026-12-14-evening.json"
     }
   ]
 }
