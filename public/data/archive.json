@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-30T09:44:48.732Z",
+  "updated_at": "2026-12-30T22:44:51.864Z",
   "max_items": 30,
   "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2026-12-31-morning",
+      "date": "2026-12-31",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2026-12-31T07:00:00+09:00",
+      "editor_note": "おはようございます。大晦日の今朝は節目の5万ドルを割ったNYダウや41年ぶり円安水準の162円台、草津白根山の噴火警戒レベル引き上げをまとめました。米下院のAI聴取やスマホ法1年の課題もご覧ください。",
+      "top_headline": "NYダウ493ドル安の4万9962ドル、節目の5万ドル割れ　FRB利上げ警戒で3日続落",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-31-morning.json"
+    },
     {
       "issue_id": "2026-12-30-evening",
       "date": "2026-12-30",
@@ -669,29 +692,6 @@
         }
       ],
       "path": "data/issues/2026-12-16-evening.json"
-    },
-    {
-      "issue_id": "2026-12-16-morning",
-      "date": "2026-12-16",
-      "edition": "morning",
-      "edition_label": "朝刊",
-      "published_at": "2026-12-16T07:00:00+09:00",
-      "editor_note": "おはようございます。今朝はG20での日EU首脳会談や高市首相と習主席の立ち話、米中AI安全策の議論、NYダウの動きをまとめました。タイムズカーの実害補償方針やOffice不具合情報もご確認ください。",
-      "top_headline": "高市首相、日本製EVの優遇適用を強く要請　日EU首脳会談で協議開始へ",
-      "article_count": 7,
-      "genres": [
-        {
-          "id": "general-economy",
-          "label": "一般・経済",
-          "count": 4
-        },
-        {
-          "id": "ai-it",
-          "label": "AI・IT",
-          "count": 3
-        }
-      ],
-      "path": "data/issues/2026-12-16-morning.json"
     }
   ]
 }
