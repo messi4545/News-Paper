@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-29T22:45:12.410Z",
+  "updated_at": "2026-12-30T09:44:48.732Z",
   "max_items": 30,
   "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2026-12-30-evening",
+      "date": "2026-12-30",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-30T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は年末初の6万円超えで3年連続最高値を更新した大納会の日経平均や東北新幹線の一時運転見合わせ、キューバ攻撃への米世論をまとめました。Gemini 4コード流出やClaudeアプリ修正もご確認ください。",
+      "top_headline": "大納会の日経平均終値は6万1060円、年末初の6万円超えで3年連続最高値更新",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-30-evening.json"
+    },
     {
       "issue_id": "2026-12-30-morning",
       "date": "2026-12-30",
@@ -669,29 +692,6 @@
         }
       ],
       "path": "data/issues/2026-12-16-morning.json"
-    },
-    {
-      "issue_id": "2026-12-15-evening",
-      "date": "2026-12-15",
-      "edition": "evening",
-      "edition_label": "夕刊",
-      "published_at": "2026-12-15T18:00:00+09:00",
-      "editor_note": "こんばんは。今夕はG20のAI発言を受けた日経平均の反落や高市首相と習主席の握手、ユーロ紙幣初の全面刷新をまとめました。Apple製品の一斉セキュリティ更新やdカードのAI導入もご覧ください。",
-      "top_headline": "日経平均終値は485円安の5万8198円　G20のAI懸念発言で半導体株下落",
-      "article_count": 7,
-      "genres": [
-        {
-          "id": "general-economy",
-          "label": "一般・経済",
-          "count": 4
-        },
-        {
-          "id": "ai-it",
-          "label": "AI・IT",
-          "count": 3
-        }
-      ],
-      "path": "data/issues/2026-12-15-evening.json"
     }
   ]
 }
