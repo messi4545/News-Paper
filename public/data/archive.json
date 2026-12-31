@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-31T09:44:54.163Z",
+  "updated_at": "2026-12-31T22:44:45.586Z",
   "max_items": 30,
   "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2027-01-01T07:00:00+09:00",
+      "editor_note": "あけましておめでとうございます。2027年元旦の今朝は高市首相や経済3団体の年頭展望、発生3年を迎えた能登半島地震の現状をまとめました。通信・IT各社トップが掲げる「AI実装元年」の方針もご覧ください。",
+      "top_headline": "高市首相が年頭所感「責任ある積極財政元年」　4月の食料品消費税減税へ全力",
+      "article_count": 6,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 3
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2027-01-01-morning.json"
+    },
     {
       "issue_id": "2026-12-31-evening",
       "date": "2026-12-31",
@@ -669,29 +692,6 @@
         }
       ],
       "path": "data/issues/2026-12-17-evening.json"
-    },
-    {
-      "issue_id": "2026-12-17-morning",
-      "date": "2026-12-17",
-      "edition": "morning",
-      "edition_label": "朝刊",
-      "published_at": "2026-12-17T07:00:00+09:00",
-      "editor_note": "おはようございます。今朝は70歳以上の医療費窓口負担見直しの先送り論やNYダウの6営業日ぶり反発、安保3文書の閣議決定方針をまとめました。りそな銀行の不正アクセスや2027年サイバー脅威予測もご覧ください。",
-      "top_headline": "70歳以上の医療費負担見直し、自民内に先送り論浮上　参院選への影響を懸念",
-      "article_count": 7,
-      "genres": [
-        {
-          "id": "general-economy",
-          "label": "一般・経済",
-          "count": 4
-        },
-        {
-          "id": "ai-it",
-          "label": "AI・IT",
-          "count": 3
-        }
-      ],
-      "path": "data/issues/2026-12-17-morning.json"
     }
   ]
 }
