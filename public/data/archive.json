@@ -1,8 +1,31 @@
 {
-  "updated_at": "2026-12-30T22:44:51.864Z",
+  "updated_at": "2026-12-31T09:44:54.163Z",
   "max_items": 30,
   "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2026-12-31-evening",
+      "date": "2026-12-31",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2026-12-31T18:00:00+09:00",
+      "editor_note": "こんばんは。2026年最後となる今夕は年明け1〜2日の警報級大雪への警戒や米イラン情勢の緊迫、3118億円に達した特殊詐欺被害をまとめました。年10万件超の脆弱性急増やAI管理の最新動向もご確認ください。",
+      "top_headline": "年明け1〜2日、北日本・東日本で「警報級の大雪」恐れ　東北・北陸など70センチ予想",
+      "article_count": 6,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 3
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2026-12-31-evening.json"
+    },
     {
       "issue_id": "2026-12-31-morning",
       "date": "2026-12-31",
@@ -669,29 +692,6 @@
         }
       ],
       "path": "data/issues/2026-12-17-morning.json"
-    },
-    {
-      "issue_id": "2026-12-16-evening",
-      "date": "2026-12-16",
-      "edition": "evening",
-      "edition_label": "夕刊",
-      "published_at": "2026-12-16T18:00:00+09:00",
-      "editor_note": "こんばんは。今夕は日経平均の続落やG20閉幕と米中首脳会談の動き、週末の東京都心の初雪予報をまとめました。OpenAIと日本政府のサイバー防御連携や家族を見守るAI新機能もご覧ください。",
-      "top_headline": "日経平均続落、終値165円安の5万8033円　一時1300円超安から戻す",
-      "article_count": 7,
-      "genres": [
-        {
-          "id": "general-economy",
-          "label": "一般・経済",
-          "count": 4
-        },
-        {
-          "id": "ai-it",
-          "label": "AI・IT",
-          "count": 3
-        }
-      ],
-      "path": "data/issues/2026-12-16-evening.json"
     }
   ]
 }
