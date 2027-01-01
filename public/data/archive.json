@@ -1,8 +1,31 @@
 {
-  "updated_at": "2027-01-01T09:44:45.610Z",
+  "updated_at": "2027-01-01T22:44:46.902Z",
   "max_items": 30,
   "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2027-01-02-morning",
+      "date": "2027-01-02",
+      "edition": "morning",
+      "edition_label": "朝刊",
+      "published_at": "2027-01-02T07:00:00+09:00",
+      "editor_note": "おはようございます。今朝は457億円規模へ急拡大するインディーゲーム市場やJR東日本初の夜行新幹線、きょう号砲の箱根駅伝をまとめました。KDDIのAI実装戦略や最新の認証見直しもご覧ください。",
+      "top_headline": "国内インディーゲーム市場、457億円へ急拡大　個人・少人数ならではの独自性が支持",
+      "article_count": 7,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 4
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2027-01-02-morning.json"
+    },
     {
       "issue_id": "2027-01-01-evening",
       "date": "2027-01-01",
@@ -669,29 +692,6 @@
         }
       ],
       "path": "data/issues/2026-12-18-evening.json"
-    },
-    {
-      "issue_id": "2026-12-18-morning",
-      "date": "2026-12-18",
-      "edition": "morning",
-      "edition_label": "朝刊",
-      "published_at": "2026-12-18T07:00:00+09:00",
-      "editor_note": "おはようございます。今朝は1057ドル高と急伸したNYダウや欧州中央銀行の追加利上げ、台湾発言を巡る米中の食い違いをまとめました。PHP脆弱性による官民サイト停止やソニー銀行の続報もご確認ください。",
-      "top_headline": "NYダウ急伸、1057ドル高の4万8973ドル　AI・半導体関連に買い戻し",
-      "article_count": 7,
-      "genres": [
-        {
-          "id": "general-economy",
-          "label": "一般・経済",
-          "count": 4
-        },
-        {
-          "id": "ai-it",
-          "label": "AI・IT",
-          "count": 3
-        }
-      ],
-      "path": "data/issues/2026-12-18-morning.json"
     }
   ]
 }
