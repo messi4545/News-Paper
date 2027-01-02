@@ -1,8 +1,31 @@
 {
-  "updated_at": "2027-01-01T22:44:46.902Z",
+  "updated_at": "2027-01-02T09:30:33.939Z",
   "max_items": 30,
   "total_issues": 30,
   "issues": [
+    {
+      "issue_id": "2027-01-02-evening",
+      "date": "2027-01-02",
+      "edition": "evening",
+      "edition_label": "夕刊",
+      "published_at": "2027-01-02T18:00:00+09:00",
+      "editor_note": "こんばんは。今夕は早稲田大が19年ぶり往路優勝を果たした箱根駅伝や改正政治資金規正法の一部施行、皇居での新年一般参賀をまとめました。PLAUDへの不正アクセスや米政府の耐量子暗号要請もご確認ください。",
+      "top_headline": "箱根駅伝往路、早稲田大が19年ぶり優勝　5区・工藤慎作が逆転、2位中大・5位青学",
+      "article_count": 6,
+      "genres": [
+        {
+          "id": "general-economy",
+          "label": "一般・経済",
+          "count": 3
+        },
+        {
+          "id": "ai-it",
+          "label": "AI・IT",
+          "count": 3
+        }
+      ],
+      "path": "data/issues/2027-01-02-evening.json"
+    },
     {
       "issue_id": "2027-01-02-morning",
       "date": "2027-01-02",
@@ -669,29 +692,6 @@
         }
       ],
       "path": "data/issues/2026-12-19-morning.json"
-    },
-    {
-      "issue_id": "2026-12-18-evening",
-      "date": "2026-12-18",
-      "edition": "evening",
-      "edition_label": "夕刊",
-      "published_at": "2026-12-18T18:00:00+09:00",
-      "editor_note": "こんばんは。今夕は日銀による37年ぶり年3回目の利上げ決定と日経平均の6万円台回復、税制改正大綱・安保3文書の決定をまとめました。年末年始のサイト計画停止や国産AI開発の初成果もご覧ください。",
-      "top_headline": "日銀が政策金利を1.5％程度へ利上げ決定　年3回はバブル期以来37年ぶり",
-      "article_count": 7,
-      "genres": [
-        {
-          "id": "general-economy",
-          "label": "一般・経済",
-          "count": 4
-        },
-        {
-          "id": "ai-it",
-          "label": "AI・IT",
-          "count": 3
-        }
-      ],
-      "path": "data/issues/2026-12-18-evening.json"
     }
   ]
 }
